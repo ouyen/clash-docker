@@ -1,0 +1,25 @@
+services:
+  mihomo:
+    build: .
+    privileged: true
+    container_name: mihomo
+    restart: always
+    networks:
+      macvlan_dual:
+        ipv4_address: 192.168.1.10
+        ipv6_address: 240e:305:1883:2500::10
+    volumes:
+      - ./config:/config
+
+networks:
+  macvlan_dual:
+    driver: macvlan
+    enable_ipv6: true
+    driver_opts:
+      parent: enp0s31f6
+    ipam:
+      config:
+        - subnet: 192.168.1.0/24
+          gateway: 192.168.1.1
+        - subnet: 240e:305:1883:2500::/64
+          gateway: 240e:305:1883:2500::1
